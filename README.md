@@ -33,7 +33,11 @@ npm test        # 계산 테스트
 npm run check   # 가격 데이터 점검
 ```
 
-`public/` 폴더를 정적 호스팅에 올리면 배포됩니다.
+## 배포
+
+`main`에 푸시하면 GitHub Actions가 테스트를 돌리고, 저장소가 공개일 때 GitHub Pages에 배포합니다. 처음 한 번은 저장소 Settings의 Pages에서 Source를 GitHub Actions로 골라야 합니다.
+
+다른 정적 호스팅에 올릴 때는 `SITE_URL=https://주소 npm run build`로 만든 `dist/` 폴더를 쓰면 됩니다. 빌드는 검색 로봇이 읽을 수 있게 가격표를 HTML에 써 넣습니다.
 
 ## GenRank 순위 받기
 
@@ -61,6 +65,7 @@ npm run check   # 가격 데이터 점검
 | `public/calc.js` | 환급, 세금, 본전 조합 계산 |
 | `public/app.js` | 화면 |
 | `public/data/` | 가격, 브랜드, GenRank 순위 |
+| `scripts/build.mjs` | 배포용 `dist/` 만들기 |
 | `scripts/sync-genrank.mjs` | GenRank 순위 받기 |
 | `scripts/check-prices.mjs` | 가격 데이터 점검 |
 | `test/calc.test.mjs` | 계산 테스트 |
