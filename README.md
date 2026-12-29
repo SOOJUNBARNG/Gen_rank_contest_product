@@ -2,6 +2,8 @@
 
 **일본에서 뭘 사야 비행기 값이 빠질까?**
 
+**바로 써 보기: https://soojunbarng.github.io/Gen_rank_contest_product/**
+
 항공권 값을 넣으면 한국과 일본의 같은 상품 가격을 비교하고, **가장 적게 쓰고 비행기 값을 넘기는 조합**을 찾아 주는 웹앱입니다. 일본 소비세 환급과 한국 입국 세금까지 계산합니다.
 
 [GenRank.com 개발 공모전 2027](https://www.genrank.com/ko-kr/contest) 출품을 준비하고 있습니다. 브랜드 순위 출처: [GenRank.com](https://www.genrank.com/ko-kr/c/products-fashion)
@@ -35,7 +37,7 @@ npm run check   # 가격 데이터 점검
 
 ## 배포
 
-`main`에 푸시하면 GitHub Actions가 테스트를 돌리고, 저장소가 공개일 때 GitHub Pages에 배포합니다. 처음 한 번은 저장소 Settings의 Pages에서 Source를 GitHub Actions로 골라야 합니다.
+`main`에 푸시하면 GitHub Actions가 테스트를 돌리고, 저장소가 공개일 때 GitHub Pages에 배포합니다. 저장소를 포크했다면 Settings의 Pages에서 Source를 GitHub Actions로 골라야 합니다.
 
 다른 정적 호스팅에 올릴 때는 `SITE_URL=https://주소 npm run build`로 만든 `dist/` 폴더를 쓰면 됩니다. 빌드는 검색 로봇이 읽을 수 있게 가격표를 HTML에 써 넣습니다.
 
