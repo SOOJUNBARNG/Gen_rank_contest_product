@@ -63,23 +63,63 @@ export const savingOf = (item, opts) => settle([item], opts).saved;
 
 /**
  * 비행기 값을 넘기는 조합 중 일본에서 쓰는 돈이 가장 적은 것을 찾는다.
- * 매장별 최소 금액과 면세 한도 때문에 상품별 이득을 단순히 더할 수 없어 조합을 모두 본다.
+ * 매장별 최소 금액과 면세 한도 때문에 상품별 이득을 단순히 더할 수 없어 조합을 따라가며 찾되,
+ * "환급을 전부 받고 세금이 더 늘지 않는다"는 낙관적 한계로도 가망 없는 가지는 버린다.
+ * 탐색 상한에 걸리면 exact가 false이고, 그때는 그때까지 찾은 최선이다.
  */
-export function cheapestBreakEven(items, opts, maxItems = 14) {
+export function cheapestBreakEven(items, opts, maxVisits = 200_000) {
+  const refundShare = (1 - 1 / (1 + RULES.jpTaxRate)) * (1 - (opts.refundFee ?? 0));
+  const cost = opts.krwPerJpy * (1 + (opts.cardFee ?? 0) - refundShare);
   const pool = items
-    .map((it) => ({ it, s: savingOf(it, opts) }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s)
-    .slice(0, maxItems)
-    .map((x) => x.it);
-  let best = null;
-  let fallback = null;
-  for (let mask = 1; mask < 1 << pool.length; mask++) {
-    const pick = pool.filter((_, i) => mask & (1 << i));
-    const r = settle(pick, opts);
-    if (r.left <= 0 && (!best || r.jpy < best.result.jpy)) best = { items: pick, result: r };
-    if (!fallback || r.saved > fallback.result.saved) fallback = { items: pick, result: r };
-  }
-  if (best) return { reached: true, ...best };
-  return fallback ? { reached: false, ...fallback } : null;
+    .map((it) => ({ it, gain: it.krw - it.jpy * cost }))
+    .filter((x) => x.gain > 0)
+    .sort((a, b) => b.gain / b.it.jpy - a.gain / a.it.jpy);
+  const airfare = opts.airfare ?? 0;
+
+  let visits = 0;
+  const search = (prune, better) => {
+    let best = null;
+    const pick = [];
+    const visit = (i, gain) => {
+      if (++visits > maxVisits) return;
+      if (pick.length) {
+        const result = settle(pick, opts);
+        if (better(result, best)) best = { items: [...pick], result };
+        // 물건을 더 담아도 세금은 줄지 않으므로 지금 세금을 한계에서 뺀다.
+        gain -= result.duty;
+      }
+      if (i === pool.length || prune(i, gain, pick, best)) return;
+      const raw = pick.length ? gain + settle(pick, opts).duty : gain;
+      pick.push(pool[i].it);
+      visit(i + 1, raw + pool[i].gain);
+      pick.pop();
+      visit(i + 1, raw);
+    };
+    visit(0, 0);
+    return best;
+  };
+
+  const spent = (pick) => pick.reduce((s, it) => s + it.jpy, 0);
+  const cheapest = search((i, gain, pick, best) => {
+    // 남은 상품을 이득률 순으로(마지막은 쪼개서) 담는 것이 가장 싸게 채우는 방법이다.
+    let need = airfare - gain;
+    let jpy = spent(pick);
+    for (let k = i; need > 0; k++) {
+      if (k === pool.length) return true;
+      const part = Math.min(1, need / pool[k].gain);
+      jpy += part * pool[k].it.jpy;
+      need -= part * pool[k].gain;
+    }
+    return best != null && jpy >= best.result.jpy;
+  }, (r, best) => r.left <= 0 && (!best || r.jpy < best.result.jpy));
+  if (cheapest) return { reached: true, exact: visits <= maxVisits, ...cheapest };
+
+  const capped = visits > maxVisits;
+  visits = 0;
+  const most = search((i, gain, _pick, best) => {
+    let bound = gain;
+    for (let k = i; k < pool.length; k++) bound += pool[k].gain;
+    return best != null && bound <= best.result.saved;
+  }, (r, best) => r.saved > 0 && (!best || r.saved > best.result.saved));
+  return most ? { reached: false, exact: !capped && visits <= maxVisits, ...most } : null;
 }

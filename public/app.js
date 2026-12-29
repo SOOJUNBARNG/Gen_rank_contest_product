@@ -149,8 +149,8 @@ $("solve").onclick = () => {
   }
   state.cart = new Set(found.items.map((i) => i.id));
   $("solve-note").textContent = found.reached
-    ? `가장 적게 쓰고 비행기 값을 넘기는 조합입니다. ${found.items.length}개, ${yen(found.result.jpy)}.`
-    : `목록의 상품으로는 비행기 값에 못 미칩니다. 가장 많이 아끼는 조합을 담았습니다.`;
+    ? `${found.exact ? "가장 적게 쓰고 비행기 값을 넘기는 조합입니다" : "비행기 값을 넘기는 조합입니다"}. ${found.items.length}개, ${yen(found.result.jpy)}.`
+    : `목록의 상품으로는 비행기 값에 못 미칩니다. ${found.exact ? "가장" : ""} 많이 아끼는 조합을 담았습니다.`;
   render();
 };
 

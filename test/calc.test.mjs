@@ -49,3 +49,26 @@ test("비행기 값을 넘기는 가장 적은 지출을 고른다", () => {
   assert.equal(cheapestBreakEven(items, { ...fx, airfare: 9e6 }).reached, false);
   assert.equal(cheapestBreakEven([items[2]], { ...fx, airfare: 1 }), null);
 });
+
+test("가지치기한 탐색이 모든 조합을 계산한 답과 같다", () => {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cats = ["clothing", "shoes", "bag", "other"];
+  for (let round = 0; round < 200; round++) {
+    const items = Array.from({ length: 9 }, (_, id) => {
+      const jpy = Math.round(1000 * 10 ** (rnd() * 2.3));
+      return { id, store: "s" + Math.floor(rnd() * 4), category: cats[Math.floor(rnd() * 4)], jpy, krw: Math.round(jpy * (8.5 + rnd() * 5)) };
+    });
+    const opts = { ...fx, airfare: Math.round(rnd() * 500000), refundFee: rnd() * 0.2, cardFee: rnd() * 0.02 };
+    let min = Infinity, max = 0;
+    for (let mask = 1; mask < 512; mask++) {
+      const r = settle(items.filter((_, i) => mask & (1 << i)), opts);
+      if (r.left <= 0) min = Math.min(min, r.jpy);
+      max = Math.max(max, r.saved);
+    }
+    const got = cheapestBreakEven(items, opts);
+    if (min < Infinity) assert.equal(got.result.jpy, min);
+    else if (max > 0) assert.ok(!got.reached && Math.abs(got.result.saved - max) < 0.01);
+    else assert.equal(got, null);
+  }
+});
