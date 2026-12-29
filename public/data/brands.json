@@ -1,0 +1,19 @@
+[
+  { "id": "chanel", "ko": "샤넬", "ja": "シャネル", "en": "CHANEL" },
+  { "id": "celine", "ko": "셀린느", "ja": "セリーヌ", "en": "CELINE" },
+  { "id": "vivienne-westwood", "ko": "비비안 웨스트우드", "ja": "ヴィヴィアン・ウエストウッド", "en": "Vivienne Westwood" },
+  { "id": "chrome-hearts", "ko": "크롬하츠", "ja": "クロムハーツ", "en": "Chrome Hearts" },
+  { "id": "cdg", "ko": "꼼데가르송", "ja": "コム デ ギャルソン", "en": "COMME des GARCONS" },
+  { "id": "human-made", "ko": "휴먼메이드", "ja": "ヒューマンメイド", "en": "HUMAN MADE" },
+  { "id": "supreme", "ko": "슈프림", "ja": "シュプリーム", "en": "Supreme" },
+  { "id": "maison-kitsune", "ko": "메종키츠네", "ja": "メゾン キツネ", "en": "Maison Kitsune" },
+  { "id": "porter", "ko": "요시다 포터", "ja": "吉田カバン", "en": "PORTER" },
+  { "id": "bottega-veneta", "ko": "보테가베네타", "ja": "ボッテガ・ヴェネタ", "en": "Bottega Veneta" },
+  { "id": "lush", "ko": "러쉬", "ja": "ラッシュ", "en": "LUSH" },
+  { "id": "freitag", "ko": "프라이탁", "ja": "フライターグ", "en": "FREITAG" },
+  { "id": "kenzo", "ko": "겐조", "ja": "ケンゾー", "en": "KENZO" },
+  { "id": "danton", "ko": "단톤", "ja": "ダントン", "en": "DANTON" },
+  { "id": "cos", "ko": "코스", "ja": "コス", "en": "COS" },
+  { "id": "mihara", "ko": "메종 미하라 야스히로", "ja": "メゾン ミハラヤスヒロ", "en": "Maison MIHARA YASUHIRO" },
+  { "id": "bape", "ko": "베이프", "ja": "ア ベイシング エイプ", "en": "BAPE" }
+]
