@@ -15,5 +15,9 @@
   { "id": "danton", "ko": "단톤", "ja": "ダントン", "en": "DANTON" },
   { "id": "cos", "ko": "코스", "ja": "コス", "en": "COS" },
   { "id": "mihara", "ko": "메종 미하라 야스히로", "ja": "メゾン ミハラヤスヒロ", "en": "Maison MIHARA YASUHIRO" },
-  { "id": "bape", "ko": "베이프", "ja": "ア ベイシング エイプ", "en": "BAPE" }
+  { "id": "bape", "ko": "베이프", "ja": "ア ベイシング エイプ", "en": "BAPE" },
+  { "id": "cartier", "ko": "까르띠에", "ja": "カルティエ", "en": "Cartier" },
+  { "id": "tiffany", "ko": "티파니", "ja": "ティファニー", "en": "Tiffany & Co." },
+  { "id": "chaumet", "ko": "쇼메", "ja": "ショーメ", "en": "Chaumet" },
+  { "id": "grand-seiko", "ko": "그랜드세이코", "ja": "グランドセイコー", "en": "Grand Seiko" }
 ]

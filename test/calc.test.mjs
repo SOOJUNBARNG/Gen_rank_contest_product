@@ -72,3 +72,9 @@ test("가지치기한 탐색이 모든 조합을 계산한 답과 같다", () =>
     else assert.equal(got, null);
   }
 });
+
+test("주얼리와 시계는 45% 구간이 시작되는 금액이 다르다", () => {
+  const duty = (category) => krDuty([item({ jpy: 580000, category })], { ...fx, declare: false }); // 과세분 500만원
+  assert.equal(Math.round(duty("jewelry")), Math.round(721200 + (5000000 - 4808000) * 0.45));
+  assert.equal(Math.round(duty("watch")), Math.round(288450 + (5000000 - 1923000) * 0.45));
+});

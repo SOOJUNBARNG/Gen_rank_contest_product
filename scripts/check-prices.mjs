@@ -9,7 +9,7 @@ for (const i of items) {
   if (ids.has(i.id)) errors.push(`${i.id}: id 중복`);
   ids.add(i.id);
   if (!brands.has(i.brand)) errors.push(`${i.id}: 모르는 브랜드 ${i.brand}`);
-  if (!["clothing", "shoes", "bag", "other"].includes(i.category)) errors.push(`${i.id}: 모르는 종류 ${i.category}`);
+  if (!["clothing", "shoes", "bag", "watch", "jewelry", "other"].includes(i.category)) errors.push(`${i.id}: 모르는 종류 ${i.category}`);
   if (i.jpy == null) errors.push(`${i.id}: 일본 가격 없음`);
   for (const side of ["krw", "jpy"]) {
     if (i[side] == null) continue;

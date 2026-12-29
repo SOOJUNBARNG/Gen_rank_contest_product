@@ -4,8 +4,10 @@ export const RULES = {
   jpTaxRate: 0.1,
   jpMinExTax: 5000, // 같은 매장, 같은 날, 세금 제외 금액 기준
   krAllowanceUsd: 800,
-  krRates: { clothing: 0.18, shoes: 0.18, bag: 0.15, other: 0.15 },
-  krLuxuryBag: { over: 1_923_000, rate: 0.45 },
+  krRates: { clothing: 0.18, shoes: 0.18, bag: 0.15, watch: 0.15, jewelry: 0.15, other: 0.15 },
+  // 고가품은 품목별 기준을 넘는 금액에만 높은 세율이 붙는다.
+  krLuxuryOver: { bag: 1_923_000, watch: 1_923_000, jewelry: 4_808_000 },
+  krLuxuryRate: 0.45,
   declareDiscount: 0.3,
   declareDiscountCap: 200_000,
 };
@@ -25,10 +27,9 @@ export function taxRefundJpy(items, feeRate = 0) {
 }
 
 function dutyFor(category, value) {
-  const { over, rate } = RULES.krLuxuryBag;
+  const over = RULES.krLuxuryOver[category] ?? Infinity;
   const base = RULES.krRates[category] ?? RULES.krRates.other;
-  if (category === "bag" && value > over) return over * base + (value - over) * rate;
-  return value * base;
+  return Math.min(value, over) * base + Math.max(0, value - over) * RULES.krLuxuryRate;
 }
 
 /**
