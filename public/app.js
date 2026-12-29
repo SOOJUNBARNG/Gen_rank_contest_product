@@ -89,7 +89,7 @@ function pendingRow(item) {
   fill.setAttribute("aria-label", `${item.name} 한국 가격 넣기`);
   return h("li", {},
     h("h3", {}, h("small", {}, brand.ko), item.name), h("div", { className: "diff" }, yen(item.jpy)),
-    h("div", {}, rankLine(item.brand), h("p", {}, h("a", { href: item.jpy_url }, "일본 가격"), ` ${item.jpy_observed}`)),
+    h("div", {}, rankLine(item.brand), h("p", {}, h("a", { href: item.jpy_url }, "일본 가격"), ` ${item.jpy_observed}`), item.note ? h("p", {}, item.note) : null),
     h("div", {}, fill));
 }
 
